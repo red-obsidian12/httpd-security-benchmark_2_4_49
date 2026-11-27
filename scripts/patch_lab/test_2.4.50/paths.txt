@@ -1,0 +1,5 @@
+/icons/readme.txt
+/icons/../../secret.txt
+/icons/.%2e/.%2e/secret.txt
+/icons/%2e%2e/%2e%2e/secret.txt
+/icons/.%%32%65/.%%32%65/secret.txt

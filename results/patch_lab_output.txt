@@ -1,0 +1,21 @@
+=== httpd 2.4.49 (ap_normalize_path = server/util.c lines 502-602) ===
+/icons/readme.txt                  -> normalized /icons/readme.txt            -> unescaped /icons/readme.txt        safe
+/icons/../../secret.txt            -> 400 Bad Request (rejected by normalization)
+/icons/.%2e/.%2e/secret.txt        -> normalized /icons/../../secret.txt      -> unescaped /icons/../../secret.txt  TRAVERSAL: '..' reaches the file-system mapping
+/icons/%2e%2e/%2e%2e/secret.txt    -> normalized /icons/../../secret.txt      -> unescaped /icons/../../secret.txt  TRAVERSAL: '..' reaches the file-system mapping
+/icons/.%%32%65/.%%32%65/secret.txt -> normalized /icons/.%2e/.%2e/secret.txt  -> unescaped /icons/../../secret.txt  TRAVERSAL: '..' reaches the file-system mapping
+
+=== httpd 2.4.50 (ap_normalize_path = server/util.c lines 502-612) ===
+/icons/readme.txt                  -> normalized /icons/readme.txt            -> unescaped /icons/readme.txt        safe
+/icons/../../secret.txt            -> 400 Bad Request (rejected by normalization)
+/icons/.%2e/.%2e/secret.txt        -> 400 Bad Request (rejected by normalization)
+/icons/%2e%2e/%2e%2e/secret.txt    -> 400 Bad Request (rejected by normalization)
+/icons/.%%32%65/.%%32%65/secret.txt -> normalized /icons/.%2e/.%2e/secret.txt  -> unescaped /icons/../../secret.txt  TRAVERSAL: '..' reaches the file-system mapping
+
+=== httpd 2.4.51 (ap_normalize_path = server/util.c lines 502-609) ===
+/icons/readme.txt                  -> normalized /icons/readme.txt            -> unescaped /icons/readme.txt        safe
+/icons/../../secret.txt            -> 400 Bad Request (rejected by normalization)
+/icons/.%2e/.%2e/secret.txt        -> 400 Bad Request (rejected by normalization)
+/icons/%2e%2e/%2e%2e/secret.txt    -> 400 Bad Request (rejected by normalization)
+/icons/.%%32%65/.%%32%65/secret.txt -> 400 Bad Request (rejected by normalization)
+
